@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khas Sandesh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bangers&display=swap');
+
+        body {
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Bangers', system-ui;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            border: 8px solid #ffff00;
+            background: #1a1a1a;
+            transform: rotate(-2deg);
+            box-shadow: 20px 20px 0px #ff0055;
+            max-width: 90%;
+        }
+
+        .main-text {
+            color: #ffff00;
+            font-size: 4.5rem;
+            line-height: 1;
+            text-transform: uppercase;
+            text-shadow: 4px 4px 0px #ff0055;
+            margin-bottom: 1rem;
+        }
+
+        .eggplant {
+            font-size: 6rem;
+            display: inline-block;
+            animation: bounce 0.6s infinite alternate cubic-bezier(0.5, 0.05, 1, 0.5);
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0) scale(1); }
+            to { transform: translateY(-30px) scale(1.1); }
+        }
+
+        @media (max-width: 640px) {
+            .main-text { font-size: 2.8rem; }
+            .eggplant { font-size: 4rem; }
+        }
+
+        .flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flash" id="flash"></div>
+
+    <div class="container">
+        <div class="eggplant">🍆</div>
+        <h1 class="main-text">
+            lavda lele bsdk
+        </h1>
+        <div class="eggplant" style="animation-delay: 0.3s">🍆</div>
+    </div>
+
+    <script>
+        // Subtle screen flash effect to add to the "intensity"
+        function triggerFlash() {
+            const flash = document.getElementById('flash');
+            flash.style.opacity = '0.1';
+            setTimeout(() => {
+                flash.style.opacity = '0';
+            }, 50);
+        }
+
+        setInterval(triggerFlash, 2000);
+    </script>
+</body>
+</html>
+
